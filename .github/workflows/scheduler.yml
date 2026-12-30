@@ -1,9 +1,8 @@
-
 name: Daily GOV.UK Timestamp Tracker
 
 on:
   schedule:
-    - cron: "7 * * * *"   # At minute 07 of every hour
+    - cron: "7 0 * * *"   # At 00:07 UTC every day
   workflow_dispatch:
 
 permissions:
@@ -37,59 +36,59 @@ jobs:
 
       # 4. Install R packages
       - name: Install required R packages
-      run: |
-        Rscript -e '
-          packages <- c(
-            "httr2",
-            "xml2",
-            "rvest",
-            "lubridate",
-            "dplyr",
-            "stringr"
-          )
-
-          install.packages(
-            packages,
-            repos = "https://cloud.r-project.org",
-            dependencies = TRUE
-          )
-
-          missing <- packages[
-            !vapply(packages, requireNamespace, logical(1), quietly = TRUE)
-          ]
-
-          if (length(missing) > 0) {
-            stop(
-              paste(
-                "Failed to install packages:",
-                paste(missing, collapse = ", ")
-              )
+        run: |
+          Rscript -e '
+            packages <- c(
+              "httr2",
+              "xml2",
+              "rvest",
+              "lubridate",
+              "dplyr",
+              "stringr"
             )
-          }
 
-          message("All required R packages installed successfully.")
-        '
+            install.packages(
+              packages,
+              repos = "https://cloud.r-project.org",
+              dependencies = TRUE
+            )
+
+            missing <- packages[
+              !vapply(packages, requireNamespace, logical(1), quietly = TRUE)
+            ]
+
+            if (length(missing) > 0) {
+              stop(
+                paste(
+                  "Failed to install packages:",
+                  paste(missing, collapse = ", ")
+                )
+              )
+            }
+
+            message("All required R packages installed successfully.")
+          '
 
       # 5. Test that all packages load correctly
-       - name: Test R packages
-      run: |
-        Rscript -e '
-          packages <- c(
-            "httr2",
-            "xml2",
-            "rvest",
-            "lubridate",
-            "dplyr",
-            "stringr"
-          )
+      - name: Test R packages
+        run: |
+          Rscript -e '
+            packages <- c(
+              "httr2",
+              "xml2",
+              "rvest",
+              "lubridate",
+              "dplyr",
+              "stringr"
+            )
 
-          for (pkg in packages) {
-            library(pkg, character.only = TRUE)
-            message(pkg, " loaded successfully.")
-          }
+            for (pkg in packages) {
+              library(pkg, character.only = TRUE)
+              message(pkg, " loaded successfully.")
+            }
 
-          print(sessionInfo())
-        '
+            print(sessionInfo())
+          '
 
       # 6. Run your GOV.UK tracker
       - name: Run R script
