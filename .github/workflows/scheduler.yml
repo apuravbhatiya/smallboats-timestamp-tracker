@@ -38,6 +38,11 @@ jobs:
       - name: Install required R packages
         run: |
           Rscript -e '
+            install.packages(
+              "pak",
+              repos = "https://cloud.r-project.org"
+            )
+
             packages <- c(
               "httr2",
               "xml2",
@@ -47,11 +52,7 @@ jobs:
               "stringr"
             )
 
-            install.packages(
-              packages,
-              repos = "https://cloud.r-project.org",
-              dependencies = TRUE
-            )
+            pak::pkg_install(packages)
 
             missing <- packages[
               !vapply(packages, requireNamespace, logical(1), quietly = TRUE)
