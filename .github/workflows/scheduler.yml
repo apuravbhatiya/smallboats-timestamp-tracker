@@ -1,8 +1,8 @@
-name: Daily GOV.UK Timestamp Tracker
+name: 4-Hourly GOV.UK Timestamp Tracker
 
 on:
   schedule:
-    - cron: "7 0 * * *"   # At 00:07 UTC every day
+    - cron: "7 */4 * * *"   # At minute 07 every 4 hours, UTC
   workflow_dispatch:
 
 permissions:
